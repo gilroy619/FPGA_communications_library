@@ -76,5 +76,6 @@ This repository is intended for educational use, experimentation, and as a start
 - GTKWave
 - Visual Studio Code
 - Git
+- Python
 
 ## 3. Repository Structure

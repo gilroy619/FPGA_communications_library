@@ -14,6 +14,7 @@ dist/
 *.blif
 *.json
 *.rpt
+*.out
 
 # apio
 *.dblite 

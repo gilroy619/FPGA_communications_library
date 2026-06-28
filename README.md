@@ -183,8 +183,6 @@ Some files are adapted from third-party open-source projects and retain their or
 - TinyFPGA BX constraint files (`*.pcf`) are adapted from the official TinyFPGA BX
   project by Luke Valenty and are licensed under the BSD 2-Clause License.
   See [TinyFPGA-BX-PCF-license](./LICENSES/TinyFPGA-BX-PCF-license.txt) for details.
-This repository is licensed under the **MIT License**.  
-See the [LICENSE](./LICENSE) file for details.
 
 ## 7. Disclaimer
 This repository was created primarily for learning, experimentation, and portfolio development purposes.

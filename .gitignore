@@ -1,0 +1,53 @@
+# Build directories
+build/
+out/
+dist/
+
+# Apio
+.apio/
+
+# Generated FPGA files
+*.asc
+*.bin
+*.bit
+*.config
+*.blif
+*.json
+*.rpt
+*.out
+
+# apio
+*.dblite 
+*.history
+
+# Yosys
+*.yslog
+
+# nextpnr / arachne-pnr
+*.tim
+*.pcf.bak
+
+# Timing reports
+*.txt
+
+# GTKWave
+*.gtkw
+
+# Simulation dumps
+*.vcd
+*.fst
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Exception for licenses
+!LICENSES/
+!LICENSES/*.txt

@@ -1,6 +1,7 @@
-## Button Controlled LED
+# Button Controlled LED
+Blink an LED based on button inputs and combinational logic.
 
-### Purpose
+Purpose
 --------
 Demonstrates:
 - FPGA input pins
@@ -8,11 +9,11 @@ Demonstrates:
 - Simple combinational logic
 - LED output
 
-### Hardware
+Hardware
 --------
 TinyFPGA BX
 
-### Connections
+Connections
 -----------
 | TinyFPGA BX Pin | Connected To |
 |-----------------|--------------|
@@ -20,25 +21,28 @@ TinyFPGA BX
 | A1              | Push Button 2 |
 | A7              | External LED via resistor |
 
-### Operation
+Operation
 ---------
 The external LED turns on only when both buttons are pressed.
 
-### Explanation
+Explanation
 -----------
 Both inputs use the FPGA's internal pull-up resistors.
 
-Because the buttons connect the input to ground when pressed,
-the inputs become active-low.
+Because the buttons connect the input to ground when pressed, the inputs become active-low.
 
-Therefore the logic is:
+Therefore, the logic is:
 
 external_led = ~btn_1 & ~btn_2
 
-### Build
+Build
 -----
+```
 apio build
+```
 
-### Upload
+Upload
 ------
+```
 apio upload
+```

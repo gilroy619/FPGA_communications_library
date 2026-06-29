@@ -4,7 +4,7 @@
 // File        : top.v
 // Project     : FPGA Communications Library
 // Example     : Button controlled LED
-// Module      : top_module
+// Module      : top
 //
 // Description:
 // Demonstrates reading two push buttons using the TinyFPGA BX internal

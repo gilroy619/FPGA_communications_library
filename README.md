@@ -109,6 +109,7 @@ fpga-communications/
 │   ├── uart_loopback/ 
 │   ├── spi_validation/ 
 │   └── basics/ 
+│       ├── blinky/
 │       ├── led_button/
 │       ├── gate_vectors/
 │       ├── full_adder/

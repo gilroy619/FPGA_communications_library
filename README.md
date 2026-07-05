@@ -113,9 +113,11 @@ fpga-communications/
 │       ├── led_button/
 │       ├── gate_vectors/
 │       ├── full_adder/
-│       ├── counter/
+│       ├── up_counter_with_legacy_clock_divider/
+│       ├── parameterized_legacy_clock_divider_with_tb/
 │       ├── moore_fsm/
 │       ├── mealy_fsm/
+│       ├── tick_based_clock_divider/
 │       └── up_down_counter/
 │ 
 ├── docs/ 

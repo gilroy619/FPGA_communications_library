@@ -40,27 +40,22 @@ Explanation
 -----------
 The design is divided into three logical components:
 
-1. Clock Divider
+### 1. Clock Divider
 The 16 MHz onboard clock is divided to produce a slower clock signal. This allows the counter to increment slowly enough that the LED outputs can be observed by eye.
 
-2. State Transition Logic
+### 2. State Transition Logic
 The first ```always``` block is purely combinational and determines the next state based on the current state and the input conditions.
 ```
 always @(*) begin
     ...
 end
 ```
-3. State Register and Outputs
+### 3. State Register and Outputs
 The second ```always``` block updates the current state on each clock edge and drives the outputs associated with each state.
 Since this is a Moore FSM, the outputs depend only on the current state and not directly on the inputs.
 
 
 The three states used are:
-
-State	Function
-STATE_IDLE	Wait for the Start button
-STATE_COUNTING	Increment the counter from 0 to 15
-STATE_DONE	Turn on the Done LED before returning to Idle
 |       State      | Function |
 |------------------|------------------|
 | ```STATE_IDLE``` | Wait for the Start button |

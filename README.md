@@ -99,8 +99,9 @@ fpga-communications/
 │   ├── tb/ 
 │   └── docs/ 
 │ 
-├── common/ 
-│   ├── synchronizer_2ff/ 
+├── reusable_modules/ 
+│   ├── button_debounce/
+│   ├── legacy_clock_divider/
 │   ├── clock_divider/ 
 │   ├── edge_detector/ 
 │   └── fifo/ 
@@ -116,6 +117,7 @@ fpga-communications/
 │       ├── up_counter_with_legacy_clock_divider/
 │       ├── parameterized_legacy_clock_divider_with_tb/
 │       ├── moore_fsm/
+│       ├── synchronizer_2ff/
 │       ├── mealy_fsm/
 │       ├── tick_based_clock_divider/
 │       └── up_down_counter/

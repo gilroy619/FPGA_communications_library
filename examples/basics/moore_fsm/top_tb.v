@@ -4,7 +4,7 @@
 // File        : top_tb.v
 // Project     : FPGA Communications Library
 // Example     : Moore Finite State Machine
-// Module      : top
+// Module      : top_tb
 //
 // Description:
 // Demonstrates the testbench for a 4-bit up counter that counts from 0 to 15

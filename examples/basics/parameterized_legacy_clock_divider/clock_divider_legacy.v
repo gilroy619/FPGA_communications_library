@@ -4,7 +4,7 @@
 // File        : clock_divider_legacy.v
 // Project     : FPGA Communications Library
 // Example     : Parameterized Legacy Clock Divider
-// Module      : top
+// Module      : clock_divider_legacy
 //
 // Description:
 // Demonstrates a reusable parameterized clock divider that can be instantiated

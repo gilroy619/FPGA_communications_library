@@ -66,7 +66,7 @@ module top (
       .D_IN_0(raw_start_count_n)
   );
 
-  // Instantiate the clock divider to generate a 0.5 Hz clock signal.
+  // Instantiate the clock divider to generate a 1 Hz clock signal.
   clock_divider_legacy #(
       .CLOCK_WIDTH(25),
       .CLOCK_COUNT(25'd31999999)  //32,000,000 - 1 (Use 25'd2 for testbench)

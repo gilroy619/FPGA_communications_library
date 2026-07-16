@@ -42,7 +42,7 @@
 #
 ###############################################################################
 
-# Left side of board
+# Buttons
 set_io -nowarn btn_areset_n A2
 set_io -nowarn btn_start_counting_n A1
 

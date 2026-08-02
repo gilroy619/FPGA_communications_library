@@ -40,9 +40,9 @@ module top_tb ();
       .led_done(out_led_done)
   );
 
-  // Clock Generation: Toggle every 31.25ns.
-  // Full Clock Period = 2 * 31.25ns = 62.5ns
-  // Target Frequency  = 1 / 62.5ns = 16 MHz
+  // Clock Generation: 16 MHz Target Frequency
+  // Period = 1 / 16MHz = 62.5ns
+  // Toggle half-period = 62.5ns / 2 = 32.5ns
   always begin
     #31.25
         in_clk = ~in_clk;

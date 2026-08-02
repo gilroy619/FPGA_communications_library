@@ -28,7 +28,7 @@ Operation
 
 Parameters
 ----------
-- ```INIT_FILE``` (Default: ```mem_init.txt```): Provide the name and location of the file to initialize the memory with at the start.
+- ```INIT_FILE``` (Default: ``` ```): Provide the name and location of the file to initialize the memory with at the start.
 - ```DATA_WIDTH``` (Default: ```8```): Bit-width of each individual memory allocation row.
 - ```ADDR_WIDTH``` (Default: ```4```): Total bit-width of addressing lines (Total depth = 2^{ADDR_WIDTH}).
 

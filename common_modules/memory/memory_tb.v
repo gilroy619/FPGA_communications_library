@@ -1,15 +1,15 @@
 `timescale 1ns / 1ps //unit time / precision
 module memory_tb ();
   // Inputs
-  reg clk;
-  reg w_en;
-  reg r_en;
-  reg [3:0] w_addr;
-  reg [3:0] r_addr;
-  reg [7:0] w_data;
+  reg tb_in_clk;
+  reg tb_w_en;
+  reg tb_r_en;
+  reg [3:0] tb_w_addr;
+  reg [3:0] tb_r_addr;
+  reg [7:0] tb_w_data;
 
   // Outputs
-  wire [7:0] r_data;
+  wire [7:0] tb_r_data;
 
   // Variable for memory address location loop
   integer mem_addr_count;
@@ -21,13 +21,13 @@ module memory_tb ();
   memory #(
       .INIT_FILE("mem_init.txt")
   ) DUT (
-      .clk(clk),
-      .w_en(w_en),
-      .r_en(r_en),
-      .w_addr(w_addr),
-      .r_addr(r_addr),
-      .w_data(w_data),
-      .r_data(r_data)
+      .clk(tb_in_clk),
+      .w_en(tb_w_en),
+      .r_en(tb_r_en),
+      .w_addr(tb_w_addr),
+      .r_addr(tb_r_addr),
+      .w_data(tb_w_data),
+      .r_data(tb_r_data)
   );
 
   // Clock Generation: 16 MHz Target Frequency
@@ -35,47 +35,47 @@ module memory_tb ();
   // Toggle half-period = 62.5ns / 2 = 32.5ns
   always begin
     #31.25
-        clk = ~clk;
+        tb_in_clk = ~tb_in_clk;
   end
 
   // Initialize DUT inputs and conduct tests
   initial begin
-    clk = 1'b0;
-    w_en   = 0;
-    r_en   = 0;
-    w_addr = 0;
-    r_addr = 0;
-    w_data = 0;
+    tb_in_clk = 1'b0;
+    tb_w_en   = 0;
+    tb_r_en   = 0;
+    tb_w_addr = 0;
+    tb_r_addr = 0;
+    tb_w_data = 0;
 
     // Test - 1: Sequentially read all slots to verify INIT_FILE array injection (Will be garbage if init file is not used)
     for (mem_addr_count = 0; mem_addr_count < 16; mem_addr_count = mem_addr_count + 1) begin
       #(2 * 31.25) // Delay 62.5ns (Exactly 1 Clock Cycle)
-      r_addr = mem_addr_count;
-      r_en = 1;
+      tb_r_addr = mem_addr_count;
+      tb_r_en = 1;
 
       #(2 * 31.25) // Hold for 1 Clock Cycle to latch output register
-      r_addr = 0;
-      r_en = 0;
+      tb_r_addr = 0;
+      tb_r_en = 0;
     end
 
     // Test - 2: Write payload to address 0x0f and read back
     #(2 * 31.25)
-    w_addr = 'h0f;
-    w_data = 'hA5;
-    w_en   = 1;
+    tb_w_addr = 'h0f;
+    tb_w_data = 'hA5;
+    tb_w_en   = 1;
 
     #(2 * 31.25) // Deassert write pins after 1 clock cycle
-    w_addr = 0;
-    w_data = 0;
-    w_en   = 0;
+    tb_w_addr = 0;
+    tb_w_data = 0;
+    tb_w_en   = 0;
 
     #(2 * 31.25) // Request to read from target address
-    r_addr = 'h0f;
-    r_en = 1;
+    tb_r_addr = 'h0f;
+    tb_r_en = 1;
 
     #(2 * 31.25)
-    r_addr = 0;
-    r_en = 0;
+    tb_r_addr = 0;
+    tb_r_en = 0;
   end
 
   // Run simulation and generate VCD waveform file

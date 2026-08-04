@@ -20,24 +20,24 @@
 `timescale 1ns / 1ps //unit time / precision
 module top_tb ();
   // Inputs
-  reg  in_clk;
-  reg  in_areset_n;
-  reg in_start_counting_n;
+  reg  tb_in_clk;
+  reg  tb_in_areset_n;
+  reg tb_in_start_counting_n;
 
   // Outputs
-  wire [3:0] out_led_count;
-  wire out_led_done;
+  wire [3:0] tb_out_led_count;
+  wire tb_out_led_done;
 
   // Simulation duration (ns)
   localparam integer DURATION = 10000;
 
   // Device Under Test (DUT)
   top dut(
-      .clk_16mhz(in_clk),
-      .btn_areset_n(in_areset_n),
-      .btn_start_counting_n(in_start_counting_n),
-      .led_count(out_led_count),
-      .led_done(out_led_done)
+      .clk_16mhz(tb_in_clk),
+      .btn_areset_n(tb_in_areset_n),
+      .btn_start_counting_n(tb_in_start_counting_n),
+      .led_count(tb_out_led_count),
+      .led_done(tb_out_led_done)
   );
 
   // Clock Generation: 16 MHz Target Frequency
@@ -45,20 +45,20 @@ module top_tb ();
   // Toggle half-period = 62.5ns / 2 = 32.5ns
   always begin
     #31.25
-        in_clk = ~in_clk;
+        tb_in_clk = ~tb_in_clk;
   end
 
   // Initialize DUT inputs
   initial begin
-    in_clk = 1'b0;
-    in_areset_n = 1'b1;
-    in_start_counting_n = 1'b1;
+    tb_in_clk = 1'b0;
+    tb_in_areset_n = 1'b1;
+    tb_in_start_counting_n = 1'b1;
 
     // Simulate button presses
-    #10 in_areset_n = 1'b0;
-    #1 in_areset_n = 1'b1;
-    #5 in_start_counting_n = 1'b0;
-    #200 in_start_counting_n = 1'b1;
+    #10 tb_in_areset_n = 1'b0;
+    #1 tb_in_areset_n = 1'b1;
+    #5 tb_in_start_counting_n = 1'b0;
+    #200 tb_in_start_counting_n = 1'b1;
   end
 
   // Run simulation and generate VCD waveform file

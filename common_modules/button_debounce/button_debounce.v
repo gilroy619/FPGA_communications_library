@@ -14,7 +14,7 @@
 //==============================================================================
 module button_debounce #(
     parameter integer COUNTER_WIDTH = 16,
-    parameter integer [COUNTER_WIDTH-1:0] MAX_COUNT = 16'hFFFF
+    parameter reg [COUNTER_WIDTH-1:0] MAX_COUNT = 16'hFFFF
 ) (
     input clk,
     input btn_in,

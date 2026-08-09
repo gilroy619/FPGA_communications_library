@@ -100,10 +100,10 @@ fpga-communications/
 │   └── docs/ 
 │ 
 ├── common_modules/ 
-│   ├── legacy_clock_divider/
+│   ├── clk_divider/
 │   ├── two_stage_sync/
 │   ├── button_debounce/
-│   ├── clock_divider/ 
+│   ├── clk_tick_gen/ 
 │   ├── edge_detector/ 
 │   └── fifo/ 
 │ 
@@ -115,12 +115,10 @@ fpga-communications/
 │       ├── led_button/
 │       ├── gate_vectors/
 │       ├── full_adder/
-│       ├── up_counter_with_legacy_clock_divider/
-│       ├── parameterized_legacy_clock_divider_with_tb/
+│       ├── up_counter_using_clk_divider/
 │       ├── moore_fsm/
 │       ├── mealy_fsm/
-│       ├── tick_based_clock_divider/
-│       └── up_down_counter/
+│       └── up_down_counter_using_clk_tick_gen/
 │ 
 ├── docs/ 
 │ 

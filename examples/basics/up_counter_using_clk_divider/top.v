@@ -49,7 +49,7 @@ module top (
   );
 
   // Instantiate the clock divider to generate a 0.5 Hz clock signal.
-  legacy_clock_div io_clk_div (
+  clk_divider io_clk_div (
       .clk(clk_16mhz),
       .areset(sig_areset),
       .clk_out(clk_2s)
@@ -69,7 +69,7 @@ module top (
 
 endmodule
 
-module legacy_clock_div (
+module clk_divider (
     input clk,
     input areset,
     output reg clk_out

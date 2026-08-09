@@ -13,10 +13,14 @@
 //
 // Note 1: This is an extremely simple Mealy example.
 //
-// Note 2: This example uses a simple clock-divider approach that
-// generates a new clock. While suitable for learning, generating derived
-// clocks in FPGA fabric is generally discouraged for larger designs. A later
-// example demonstrates the preferred clock-enable (tick) technique.
+// Note 2:
+// This basic example uses a simple ripple/logic-based clock divider.
+// While excellent for learning and driving external peripheral pins,
+// routing fabric-generated clocks to internal FPGA registers can introduce
+// clock skew and complicate timing closure in larger designs.
+//
+// For internal logic pacing, please refer to the 'clk_tick_gen' example,
+// which demonstrates the industry-standard Clock Enable technique.
 //
 //==============================================================================
 module top (
@@ -70,7 +74,7 @@ module top (
   );
 
   // Instantiate the clock divider to generate a 1 Hz clock signal.
-  clock_divider_legacy #(
+  clk_divider #(
       .CLOCK_WIDTH(25),
       .CLOCK_COUNT(25'd31999999)  //32,000,000 - 1
   ) io_clk_div (

@@ -1,23 +1,21 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gilroy P. Pereira
 //==============================================================================
-// File        : clock_divider_legacy.v
+// File        : clk_divider.v
 // Project     : FPGA Communications Library
-// Example     : Moore Finite State Machine
-// Module      : clock_divider_legacy
+// Example     : Mealy Finite State Machine
+// Module      : clk_divider
 //
 // Description:
 // Demonstrates a reusable parameterized clock divider that can be instantiated
 // by other modules with custom counter values. By default, it generates a
 // 1 Hz output clock from the TinyFPGA BX 16 MHz onboard oscillator.
 //
-// Note: This example demonstrates a simple clock-divider approach that
-// generates a new clock. While suitable for learning, generating derived
-// clocks in FPGA fabric is generally discouraged for larger designs. A later
-// example demonstrates the preferred clock-enable (tick) technique.
-//
+// Note: Use this module when a physical, toggling clock signal is required
+// (e.g., driving external I/O pins like SPI/I2C clocks). For pacing internal
+// FPGA logic synchronously, use 'clk_tick_gen' to avoid clock skew.
 //==============================================================================
-module clock_divider_legacy #(
+module clk_divider #(
     parameter integer CLOCK_WIDTH = 25,  // Default width for counter register
     parameter reg [CLOCK_WIDTH-1:0] CLOCK_COUNT = 32_000_000 - 1  //Default clock count, 1 Hz
 ) (

@@ -2,9 +2,9 @@
 Demonstrates a 4-bit up counter that counts from 0 to 15 implemented as a Moore FSM and using a parameterized legacy clock divider module. The module is verified using a simple Verilog testbench and GTKWave simulation.
 
 **Note:** 
-This example demonstrates a simple clock-divider approach that generates a new clock. While suitable for learning, generating derived clocks in FPGA fabric is generally discouraged for larger designs. 
+This basic example uses a simple ripple/logic-based clock divider. While excellent for learning and driving external peripheral pins, routing fabric-generated clocks to internal FPGA registers can introduce clock skew and complicate timing closure in larger designs.
 
-A later example demonstrates the preferred clock-enable (tick) technique.
+For internal logic pacing, please refer to the 'clk_tick_gen' example, which demonstrates the industry-standard Clock Enable technique.
 
 Purpose
 --------

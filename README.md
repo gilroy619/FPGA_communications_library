@@ -99,9 +99,12 @@ fpga-communications/
 │   ├── tb/ 
 │   └── docs/ 
 │ 
-├── common/ 
-│   ├── synchronizer_2ff/ 
-│   ├── clock_divider/ 
+├── common_modules/ 
+│   ├── clk_divider/
+│   ├── two_stage_sync/
+│   ├── button_debounce/
+│   ├── clk_tick_gen/ 
+│   ├── memory/ 
 │   ├── edge_detector/ 
 │   └── fifo/ 
 │ 
@@ -109,13 +112,14 @@ fpga-communications/
 │   ├── uart_loopback/ 
 │   ├── spi_validation/ 
 │   └── basics/ 
+│       ├── blinky/
 │       ├── led_button/
 │       ├── gate_vectors/
 │       ├── full_adder/
-│       ├── counter/
+│       ├── up_counter_using_clk_divider/
 │       ├── moore_fsm/
 │       ├── mealy_fsm/
-│       └── up_down_counter/
+│       └── up_down_counter_using_clk_tick_gen/
 │ 
 ├── docs/ 
 │ 
@@ -128,7 +132,7 @@ fpga-communications/
 - ```uart/``` – UART transmitter and receiver implementations.
 - ```spi/``` – SPI master and slave implementations.
 - ```i2c/``` – I2C master and slave implementations.
-- ```common/``` – Reusable utility modules shared across projects.
+- ```common_modules/``` – Reusable utility modules shared across projects.
 - ```examples/``` – Basic projects and complete example projects with hardware demonstrations.
 - ```docs/``` – Additional documentation, setup instructions, and notes.
 

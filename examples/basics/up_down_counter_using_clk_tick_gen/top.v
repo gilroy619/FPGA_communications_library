@@ -92,7 +92,7 @@ module top (
   // Instantiate tick-based clock divider.
   clk_tick_gen #(
       .TICK_COUNT(16_000_000)
-  ) u_clock_div (
+  ) u_tick_gen_1s (
       .clk(clk_16mhz),
       .areset(sig_areset),
       .tick(tick_1s)

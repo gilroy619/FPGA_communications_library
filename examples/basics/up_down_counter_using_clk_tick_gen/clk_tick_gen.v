@@ -26,17 +26,21 @@ module clk_tick_gen #(
 );
 
   // Calculate number of bits needed for the counter.
-  localparam WIDTH = (CLOCK_COUNT == 1) ? 1 : $clog2(CLOCK_COUNT);
+  localparam WIDTH = (TICK_COUNT <= 1) ? 1 : $clog2(TICK_COUNT);
 
   // Create counter.
   reg [WIDTH-1:0] counter = 0;
 
   // Generate a pulse that is high for one cycle at max count.
-  assign tick = (counter == CLOCK_COUNT - 1) ? 1'b1 : 1'b0;
+  assign tick = (counter == TICK_COUNT - 1) ? 1'b1 : 1'b0;
 
   always @(posedge clk or posedge areset) begin
-    if (areset) counter <= 0;
-    else if (tick) counter <= 0;
-    else counter <= counter + 1'b1;
+    if (areset) begin
+      counter <= {WIDTH{1'b0}};
+    end else if (tick) begin
+      counter <= {WIDTH{1'b0}};
+    end else begin
+      counter <= counter + 1'b1;
+    end
   end
 endmodule

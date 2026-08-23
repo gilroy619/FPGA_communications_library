@@ -1,3 +1,15 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gilroy P. Pereira
+//==============================================================================
+// File        : memory_tb.v
+// Project     : FPGA Communications Library
+// Example     : Memory
+// Module      : memory_tb
+//
+// Description:
+// Testbench to attempt different reads and writes to the memory.
+//
+//==============================================================================
 `timescale 1ns / 1ps //unit time / precision
 module memory_tb ();
   // Inputs

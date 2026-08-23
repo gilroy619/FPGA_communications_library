@@ -16,8 +16,8 @@
 // FPGA logic synchronously, use 'clk_tick_gen' to avoid clock skew.
 //==============================================================================
 module clk_divider #(
-    parameter integer CLOCK_WIDTH = 25,  // Default width for counter register
-    parameter reg [CLOCK_WIDTH-1:0] CLOCK_COUNT = 32_000_000 - 1  //Default clock count, 1 Hz
+    parameter integer CLOCK_WIDTH = 23,  // Default width for counter register
+    parameter [CLOCK_WIDTH-1:0] CLOCK_COUNT = 8_000_000 - 1  //Default clock count, 1 second
 ) (
     input clk,
     input areset,

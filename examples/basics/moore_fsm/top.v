@@ -72,8 +72,8 @@ module top (
 
   // Instantiate the clock divider to generate a 1 Hz clock signal.
   clk_divider #(
-      .CLOCK_WIDTH(25),
-      .CLOCK_COUNT(25'd31999999)  //32,000,000 - 1 (Use 25'd2 for testbench)
+      .CLOCK_WIDTH(23),
+      .CLOCK_COUNT(23'd7_999_999)  //8,000,000 - 1 (Use 25'd2 for testbench)
   ) io_clk_div (
       .clk(clk_16mhz),
       .areset(sig_areset),

@@ -104,6 +104,7 @@ fpga-communications/
 │   ├── two_stage_sync/
 │   ├── button_debounce/
 │   ├── clk_tick_gen/ 
+│   ├── memory/ 
 │   ├── edge_detector/ 
 │   └── fifo/ 
 │ 

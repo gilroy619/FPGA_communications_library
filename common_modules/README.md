@@ -1,0 +1,18 @@
+# Common Modules
+Reusable, parameterized modules intended to be integrated into larger FPGA designs.
+
+## Modules
+- **clk_divider** — Divides an input clock to generate a continuous output clock.
+- **two_stage_sync** — Synchronizes an asynchronous input to a clock domain.
+- **button_debounce** — Debounces mechanical button inputs.
+- **clk_tick_gen** — Generates periodic single-cycle clock-enable pulses.
+- **memory** — Parameterized synchronous RAM.
+- **fifo** — Parameterized synchronous FIFO queue.
+- **edge_detector** — Detects rising, falling, and any transitions on a synchronous signal.
+
+## Pin Constraints
+The ```pins.pcf``` files included with these modules are minimal and only contain the TinyFPGA BX 16 MHz clock pin.
+
+These files are included to satisfy Apio's project requirements for simulation. The common modules themselves are reusable submodules and are not complete FPGA designs, so their other signals do not correspond to fixed physical pins.
+
+When integrating a common module into a larger project, define the required physical pin constraints in the top-level project's ```pins.pcf``` file.

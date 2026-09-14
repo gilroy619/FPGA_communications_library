@@ -44,7 +44,7 @@ module memory_tb ();
 
   // Clock Generation: 16 MHz Target Frequency
   // Period = 1 / 16MHz = 62.5ns
-  // Toggle half-period = 62.5ns / 2 = 32.5ns
+  // Toggle half-period = 62.5ns / 2 = 31.25ns
   always begin
     #31.25
         tb_in_clk = ~tb_in_clk;

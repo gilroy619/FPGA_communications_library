@@ -106,7 +106,7 @@ fpga-communications/
 │   ├── clk_tick_gen/ 
 │   ├── memory/ 
 │   ├── edge_detector/ 
-│   └── fifo/ 
+│   └── sync_fifo/ 
 │ 
 ├── examples/ 
 │   ├── uart_loopback/ 

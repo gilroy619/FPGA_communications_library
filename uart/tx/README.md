@@ -130,6 +130,12 @@ apio build
 apio upload
 ```
 
+Hardware Test
+-------------
+The transmitter was tested on a TinyFPGA BX with an ESP32 as the receiving device.
+
+![UART TX hardware test](./uart_tx_hardware_test.jpg)
+
 Simulation
 ----------
 

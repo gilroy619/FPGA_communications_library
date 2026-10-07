@@ -125,12 +125,11 @@ module spi_slave #(
         end
 
         STATE_LOAD_REG: begin
-          r_tx_buffer   <= tx_data;
+          r_tx_buffer <= tx_data;
           current_state <= STATE_TRANSFER;
-          // In CPHA=0, MSB must be placed on MISO before/with first clock edge
-          if (clock_phase == 1'b0) begin
-            miso <= tx_data[TOTAL_BITS-1];
-          end
+          // Preload MSB before the first SCLK edge across all modes to ensure
+          // the first bit is valid despite SCLK CDC synchronization latency.
+          miso <= tx_data[TOTAL_BITS-1];
         end
 
         STATE_TRANSFER: begin
@@ -170,10 +169,12 @@ module spi_slave #(
               // CPHA = 1: Shift TX on leading edge, Sample RX on trailing edge
               // Shifting
               if (leading_edge && !r_tx_data_done) begin
-                miso <= r_tx_buffer[(TOTAL_BITS-1)-r_tx_bit_count];
-                if (r_tx_bit_count == TOTAL_BITS - 1) begin
+                if (r_tx_bit_count == TOTAL_BITS - 2) begin
+                  // Final bit (LSB) shifted out; mark TX complete
+                  miso <= r_tx_buffer[0];
                   r_tx_data_done <= 1'b1;
                 end else begin
+                  miso <= r_tx_buffer[(TOTAL_BITS-2)-r_tx_bit_count];
                   r_tx_bit_count <= r_tx_bit_count + 1;
                 end
               end

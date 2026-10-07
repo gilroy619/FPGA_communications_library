@@ -20,14 +20,15 @@ SCLK   ────┐      ┌───────┐      ┌─────�
           D7             D6             D5
 ```
 
-For CPHA=0, the slave pre-drives the first MISO bit when CS is asserted, before the first leading clock edge. For CPHA=1, the first MISO bit is driven on the first leading clock edge.
+For all SPI modes, the slave pre-drives the first MISO 
+bit (MSB) as soon as CS is asserted low in `STATE_LOAD_REG`, before the first serial clock edge.
 
 Operation
 ---------
 The SPI Slave synchronizes the external SPI signals (`cs`, `sclk`, `mosi`) into the local 16 MHz clock domain using 2-stage synchronizers (`sync_cdc`) and detects signal transitions using (`edge_detector`).
 
 - **Idle (`STATE_IDLE`)**: Waits for the master to assert `cs` low. `slave_busy` remains low and `miso` is held low. When a falling edge on `cs` is detected, the FSM transitions to `STATE_LOAD_REG` and asserts `slave_busy`.
-- **Register Load (`STATE_LOAD_REG`)**: Latches `tx_data` into the internal transmit shift register. For CPHA=0 modes, the first data bit (MSB) is driven onto `miso` immediately before the first clock edge.
+- **Register Load (`STATE_LOAD_REG`)**: Latches `tx_data` into the internal transmit shift register and immediately drives the first data bit (MSB) onto `miso` upon CS assertion across all modes.
 - **Transfer (`STATE_TRANSFER`)**:
   - **CPHA = 0**: MOSI is sampled on the leading edge of SCLK and MISO is shifted on the trailing edge.
   - **CPHA = 1**: MISO is shifted on the leading edge of SCLK and MOSI is sampled on the trailing edge.
@@ -87,8 +88,8 @@ spi_slave #(
 
 Example Setup
 -------------
-The top-level project ([`top.v`](./top.v)) emonstrates the SPI Slave receiving data from an external SPI master, such as an ESP32, and responding with `16'hAF0F`:
-- **`top.v`**: Manages the slave transaction, provides `TEST_PAYLOAD` (`16'hAF0F`)for transmission, and compares the received payload. If the received word matches `TEST_PAYLOAD`, the onboard LED lights up.
+The top-level project ([`top.v`](./top.v)) demonstrates the SPI Slave receiving data from an external SPI master, such as an ESP32, and responding with `16'hAF0F`:
+- **`top.v`**: Manages the slave transaction, provides `TEST_PAYLOAD` (`16'hAF0F`) for transmission, and compares the received payload. If the received word matches `TEST_PAYLOAD`, the onboard LED lights up.
 - **`edge_detector.v`**: Detects transitions on synchronized SCLK and CS lines.
 - **`sync_cdc.v`**: Provides 2-stage flip-flop synchronization for the asynchronous external `cs`, `sclk`, and `mosi` signals.
 - **`pins.pcf`**: Maps the SPI slave signals to physical TinyFPGA BX pins:
@@ -111,7 +112,8 @@ SPI Modes
 
 Notes
 -----
-- External`cs`, `sclk`, and `mosi` signals pass through 2-stage synchronizers (`sync_cdc`) before edge detection and sampling. This reduces the risk of metastability when bringing the asynchronous SPI signals into the 16 MHz system clock domain.
+- External `cs`, `sclk`, and `mosi` signals pass through 2-stage synchronizers (`sync_cdc`) before edge detection and sampling. This reduces the risk of metastability when bringing the asynchronous SPI signals into the 16 MHz system clock domain.
+- **MSB Pre-driving & CDC Latency**: Passing external SCLK through 2-stage synchronizers and an edge detector introduces a 2–3 system clock cycle delays before the FPGA recognizes an SCLK edge. To prevent the master from sampling a stale or uninitialized line on the first clock pulse, `miso` is pre-driven with the MSB as soon as `cs` is asserted low in `STATE_LOAD_REG` across all SPI modes.
 - **SCLK Frequency**: Because SCLK is oversampled by the 16 MHz system clock through the CDC synchronizers and edge detectors, the SPI clock should be kept significantly below the system clock frequency. For reliable operation with this implementation, an SCLK of approximately 2–4 MHz or lower is recommended.
 - **MSB-first transmission**: Data is transmitted starting with the most significant bit.
 - **Full-duplex operation**: Transmission and reception occur simultaneously.

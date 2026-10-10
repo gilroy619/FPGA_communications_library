@@ -10,6 +10,7 @@ Reusable, parameterized modules intended to be integrated into larger FPGA desig
 - **fifo** — Parameterized synchronous FIFO queue.
 - **edge_detector** — Detects rising, falling, and any transitions on a synchronous signal.
 - **baud_rate_gen** — Outputs a single cycle pulse at the selected baud rate.
+- **spi_tick_gen** — Outputs single-cycle positive and negative ticks (strobes).
 
 ## Pin Constraints
 The ```pins.pcf``` files included with these modules are minimal and only contain the TinyFPGA BX 16 MHz clock pin.

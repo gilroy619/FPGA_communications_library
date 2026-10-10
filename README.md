@@ -18,22 +18,19 @@ Current and planned modules include:
 - FSM design and verification
 
 ### Timing and Synchronization
-- Clock dividers
-- Timing utilities
+- Clock dividerand clock-enable tick generators
+- Baud-rate and SPI timing generators
 - Two-stage synchronizers
-- Clock domain crossing (CDC) examples
+- Edge detection and button debouncing
 
 ### Memory
-- RAM implementations
-- FIFO examples
+- RAM
+- FIFO
 
 ### Communication Interfaces
-- UART Transmitter (TX)
-- UART Receiver (RX)
-- SPI Master
-- SPI Slave
-- I2C Master
-- I2C Slave
+- UART transmitter and receiver
+- SPI master and slave
+- I2C master and slave
 
 ### Hardware Validation Projects
 - FPGA-to-ESP32 UART communication
@@ -131,11 +128,11 @@ fpga-communications/
 ```
 
 ### Folder Description
-- ```uart/``` – UART transmitter and receiver implementations.
-- ```spi/``` – SPI master and slave implementations.
-- ```i2c/``` – I2C master and slave implementations.
-- ```common_modules/``` – Reusable utility modules shared across projects.
-- ```examples/``` – Basic projects and complete example projects with hardware demonstrations.
+- ```uart/``` – Reusable UART transmitter and receiver implementations and related documentation.
+- ```spi/``` – Reusable SPI master and slave implementations and related documentation.
+- ```i2c/``` – Reusable I2C master and slave implementations and related documentation.
+- ```common_modules/``` – Reusable timing, synchronization, memory, and other utility modules.
+- ```examples/``` – Basic projects and cmplete designs that integrate modules into practical demonstrations or hardware-validation setups.
 - ```docs/``` – Additional documentation, setup instructions, and notes.
 
 ## 4. Installing Apio (Windows)

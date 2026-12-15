@@ -22,6 +22,7 @@ Current and planned modules include:
 - Baud-rate and SPI timing generators
 - Two-stage synchronizers
 - Edge detection and button debouncing
+- Serial Phase Tick Generator
 
 ### Memory
 - RAM
@@ -105,11 +106,13 @@ fpga-communications/
 │   ├── edge_detector/ 
 │   ├── sync_fifo/
 │   ├── baud_rate_generator/ 
-│   └── spi_tick_generator/ 
+│   ├── spi_tick_generator/ 
+│   └── serial_phase_tick_gen/
 │ 
 ├── examples/ 
 │   ├── uart_loopback/ 
 │   ├── spi_validation/ 
+│   ├── i2c_validation/ 
 │   └── basics/ 
 │       ├── blinky/
 │       ├── led_button/

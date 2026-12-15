@@ -4,7 +4,7 @@
 // File        : esp32_spi_slave.ino
 // Project     : FPGA Communications Library
 // Example     : SPI Validation - ESP32 SPI Slave
-// Target      : ESP32 (ESP-IDF SPI Slave Driver with DMA)
+// Target      : ESP32
 //
 // Description:
 // Operates an ESP32 microcontroller as an SPI Slave using the native ESP-IDF

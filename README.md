@@ -3,7 +3,7 @@ A collection of reusable Verilog modules, testbenches, and hardware validation p
 
 The primary goal of this repository is to provide well-documented implementations of commonly used digital design building blocks and communication interfaces. Each module is designed to be easy to understand, simulate, modify, and integrate into larger FPGA projects.
 
-Current and planned modules include:
+Modules and examples include:
 
 ### Digital Logic Fundamentals
 - LED and button interfacing
@@ -18,7 +18,7 @@ Current and planned modules include:
 - FSM design and verification
 
 ### Timing and Synchronization
-- Clock dividerand clock-enable tick generators
+- Clock dividers and clock-enable tick generators
 - Baud-rate and SPI timing generators
 - Two-stage synchronizers
 - Edge detection and button debouncing
@@ -36,6 +36,7 @@ Current and planned modules include:
 ### Hardware Validation Projects
 - FPGA-to-ESP32 UART communication
 - FPGA-to-ESP32 SPI communication
+- FPGA-to-ESP32 I2C communication
 - Simulation and hardware verification examples
 
 This repository is intended for educational use, experimentation, and as a starting point for future FPGA projects.
@@ -45,6 +46,7 @@ This repository is intended for educational use, experimentation, and as a start
 - Includes simulation testbenches
 - Designed for the TinyFPGA BX platform
 - Hardware validation examples using external devices
+- Includes hardware-tested communication interfaces
 - Clear project structure and documentation
 - Open-source and permissively licensed
 
@@ -81,21 +83,15 @@ fpga-communications/
 │ 
 ├── uart/ 
 │   ├── tx/ 
-│   ├── rx/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── rx/ 
 │   
 ├── spi/ 
 │   ├── master/ 
-│   ├── slave/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── slave/ 
 │ 
 ├── i2c/ 
 │   ├── master/ 
-│   ├── slave/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── slave/ 
 │ 
 ├── common_modules/ 
 │   ├── clk_divider/
@@ -123,8 +119,6 @@ fpga-communications/
 │       ├── mealy_fsm/
 │       └── up_down_counter_using_clk_tick_gen/
 │ 
-├── docs/ 
-│ 
 ├── LICENSE 
 │ 
 └── README.md
@@ -135,7 +129,7 @@ fpga-communications/
 - ```spi/``` – Reusable SPI master and slave implementations and related documentation.
 - ```i2c/``` – Reusable I2C master and slave implementations and related documentation.
 - ```common_modules/``` – Reusable timing, synchronization, memory, and other utility modules.
-- ```examples/``` – Basic projects and cmplete designs that integrate modules into practical demonstrations or hardware-validation setups.
+- ```examples/``` – Basic projects and complete designs that integrate modules into practical demonstrations or hardware-validation setups.
 - ```docs/``` – Additional documentation, setup instructions, and notes.
 
 ## 4. Installing Apio (Windows)
@@ -153,7 +147,7 @@ pip install tinyprog
 apio --version
 pip show tinyprog
 ```
-5. Install all of the tools and drivers needed:
+5. Install the required FPGA toolchain and drivers:
 ```
 apio install --all
 apio install drivers
@@ -188,7 +182,7 @@ Some files are adapted from third-party open-source projects and retain their or
 ### Third-party components
 - TinyFPGA BX constraint files (`*.pcf`) are adapted from the official TinyFPGA BX
   project by Luke Valenty and are licensed under the BSD 2-Clause License.
-  See [TinyFPGA-BX-PCF-license](./LICENSES/TinyFPGA-BX-PCF-license.txt) for details.
+  See [TinyFPGA-BX-PCF-license](./third_party_licenses/TinyFPGA-BX-PCF-license.txt) for details.
 
 ## 7. Disclaimer
 This repository was created primarily for learning, experimentation, and portfolio development purposes.

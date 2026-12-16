@@ -23,6 +23,7 @@ wire sig_sync;
 
 sync_cdc u_sync (
     .clk    (sys_clk),    // 16 MHz system clock
+    .areset (areset),     // Asynchronous reset
     .sig_in (sig_async),  // Asynchronous input
     .sig_out(sig_sync)    // Synchronized output
 );

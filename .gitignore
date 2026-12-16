@@ -49,5 +49,5 @@ __pycache__/
 Thumbs.db
 
 # Exception for licenses
-!LICENSES/
-!LICENSES/*.txt
+!third_party_licenses/
+!third_party_licenses/*.txt

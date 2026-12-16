@@ -3,7 +3,7 @@ A collection of reusable Verilog modules, testbenches, and hardware validation p
 
 The primary goal of this repository is to provide well-documented implementations of commonly used digital design building blocks and communication interfaces. Each module is designed to be easy to understand, simulate, modify, and integrate into larger FPGA projects.
 
-Current and planned modules include:
+Modules and examples include:
 
 ### Digital Logic Fundamentals
 - LED and button interfacing
@@ -18,26 +18,25 @@ Current and planned modules include:
 - FSM design and verification
 
 ### Timing and Synchronization
-- Clock dividers
-- Timing utilities
+- Clock dividers and clock-enable tick generators
+- Baud-rate and SPI timing generators
 - Two-stage synchronizers
-- Clock domain crossing (CDC) examples
+- Edge detection and button debouncing
+- Serial Phase Tick Generator
 
 ### Memory
-- RAM implementations
-- FIFO examples
+- RAM
+- FIFO
 
 ### Communication Interfaces
-- UART Transmitter (TX)
-- UART Receiver (RX)
-- SPI Master
-- SPI Slave
-- I2C Master
-- I2C Slave
+- UART transmitter and receiver
+- SPI master and slave
+- I2C master and slave
 
 ### Hardware Validation Projects
 - FPGA-to-ESP32 UART communication
 - FPGA-to-ESP32 SPI communication
+- FPGA-to-ESP32 I2C communication
 - Simulation and hardware verification examples
 
 This repository is intended for educational use, experimentation, and as a starting point for future FPGA projects.
@@ -47,6 +46,7 @@ This repository is intended for educational use, experimentation, and as a start
 - Includes simulation testbenches
 - Designed for the TinyFPGA BX platform
 - Hardware validation examples using external devices
+- Includes hardware-tested communication interfaces
 - Clear project structure and documentation
 - Open-source and permissively licensed
 
@@ -83,21 +83,15 @@ fpga-communications/
 │ 
 ├── uart/ 
 │   ├── tx/ 
-│   ├── rx/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── rx/ 
 │   
 ├── spi/ 
 │   ├── master/ 
-│   ├── slave/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── slave/ 
 │ 
 ├── i2c/ 
 │   ├── master/ 
-│   ├── slave/ 
-│   ├── tb/ 
-│   └── docs/ 
+│   └── slave/ 
 │ 
 ├── common_modules/ 
 │   ├── clk_divider/
@@ -107,11 +101,14 @@ fpga-communications/
 │   ├── memory/ 
 │   ├── edge_detector/ 
 │   ├── sync_fifo/
-│   └── baud_rate_generator/ 
+│   ├── baud_rate_generator/ 
+│   ├── spi_tick_generator/ 
+│   └── serial_phase_tick_gen/
 │ 
 ├── examples/ 
 │   ├── uart_loopback/ 
 │   ├── spi_validation/ 
+│   ├── i2c_validation/ 
 │   └── basics/ 
 │       ├── blinky/
 │       ├── led_button/
@@ -122,19 +119,17 @@ fpga-communications/
 │       ├── mealy_fsm/
 │       └── up_down_counter_using_clk_tick_gen/
 │ 
-├── docs/ 
-│ 
 ├── LICENSE 
 │ 
 └── README.md
 ```
 
 ### Folder Description
-- ```uart/``` – UART transmitter and receiver implementations.
-- ```spi/``` – SPI master and slave implementations.
-- ```i2c/``` – I2C master and slave implementations.
-- ```common_modules/``` – Reusable utility modules shared across projects.
-- ```examples/``` – Basic projects and complete example projects with hardware demonstrations.
+- ```uart/``` – Reusable UART transmitter and receiver implementations and related documentation.
+- ```spi/``` – Reusable SPI master and slave implementations and related documentation.
+- ```i2c/``` – Reusable I2C master and slave implementations and related documentation.
+- ```common_modules/``` – Reusable timing, synchronization, memory, and other utility modules.
+- ```examples/``` – Basic projects and complete designs that integrate modules into practical demonstrations or hardware-validation setups.
 - ```docs/``` – Additional documentation, setup instructions, and notes.
 
 ## 4. Installing Apio (Windows)
@@ -152,7 +147,7 @@ pip install tinyprog
 apio --version
 pip show tinyprog
 ```
-5. Install all of the tools and drivers needed:
+5. Install the required FPGA toolchain and drivers:
 ```
 apio install --all
 apio install drivers
@@ -187,7 +182,7 @@ Some files are adapted from third-party open-source projects and retain their or
 ### Third-party components
 - TinyFPGA BX constraint files (`*.pcf`) are adapted from the official TinyFPGA BX
   project by Luke Valenty and are licensed under the BSD 2-Clause License.
-  See [TinyFPGA-BX-PCF-license](./LICENSES/TinyFPGA-BX-PCF-license.txt) for details.
+  See [TinyFPGA-BX-PCF-license](./third_party_licenses/TinyFPGA-BX-PCF-license.txt) for details.
 
 ## 7. Disclaimer
 This repository was created primarily for learning, experimentation, and portfolio development purposes.
